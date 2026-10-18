@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Licensed under the Apache License 2.0 (`Apache-2.0`); it was MIT.
+
 ### Added
 
 - Initial release: `Scry.Engine.ArangoDB` -- a real `Scry.Core.EngineBehaviour` implementation over ArangoDB, via `arangox`. Replaces `scry_docgraph`'s own reference implementation (`Scry.DocGraph.Executor`, one in-memory space serving both document-tree and graph-node roles at once, plus a separate in-memory adjacency map) with genuine collection-and-AQL-traversal-backed `DEEP`/`PARENT`/`SIBLINGS`/`ANCESTORS` *and* `VIA`/`PATH` execution, each independently nestable inside the other -- the document+graph composite kind's first real adapter, closing the one remaining kind package with a real fused executor and zero real-backend validation (`scry_docgraph`'s own moduledoc names ArangoDB directly as the deferred candidate). No roadmap-named package existed for this at all, so this is a fresh design, not a correction.
